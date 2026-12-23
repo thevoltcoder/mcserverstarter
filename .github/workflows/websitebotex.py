@@ -60,6 +60,8 @@ options.add_argument("--enable-javascript")
 options.add_argument("--disable-popup-blocking")
 options.add_argument("--disable-extensions")
 
+service = Service("/usr/local/bin/chromedriver")
+
 # Initialize WebDriver
 driver = webdriver.Chrome(options=options,service=service) 
 driver.get("https://accounts.seedloaf.com/sign-in")
