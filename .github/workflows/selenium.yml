@@ -102,14 +102,15 @@ jobs:
         env:
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-        run: python .github/workflows/websitebotex.py
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" python .github/workflows/websitebotex.py
 
       - name: Run Selenium Stop Script
         if: ${{ inputs.start_or_stop == 'false' }}
         env:
           USERNAME: ${{ secrets.USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-        run: python .github/workflows/websitebotstop.py
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" python .github/workflows/websitebotstop.py
+
 
       - name: Check for new session
         if: ${{ inputs.use_session_cache == 'true' }}
